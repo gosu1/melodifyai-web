@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="모노 WAV를 채보하고 조옮김해 MusicXML 악보로 저장합니다.">
+  <meta name="theme-color" content="#ffffff">
+  <title>MelodifyAI — WAV 채보와 조옮김</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="wordmark" href="/" aria-label="MelodifyAI 홈">MelodifyAI</a>
+      <a class="source-link" href="https://github.com/subin-tech/pink">라이브러리 소스</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-labelledby="page-title">
+      <h1 id="page-title">WAV 채보와 조옮김</h1>
+      <p>연주를 음표로 옮기고, 반음 단위로 조옮김해 MusicXML 악보를 받으세요.</p>
+    </section>
+
+    <div class="workspace">
+      <section class="panel input-panel" aria-labelledby="input-title">
+        <h2 id="input-title">변환 설정</h2>
+        <label id="drop-zone" class="drop-zone">
+          <input id="upload" type="file" accept=".wav,audio/wav,audio/x-wav" aria-label="WAV 파일 선택" aria-describedby="file-limit">
+          <span id="file-label" class="file-label">WAV 파일 선택</span>
+          <span id="file-limit" class="muted">모노 WAV · 30초 이하 · 4 MB 이하</span>
+        </label>
+        <button id="sample" class="text-button" type="button">피아노 화음 예제 사용</button>
+
+        <div class="pitch-control">
+          <div class="pitch-heading">
+            <label for="shift">반음 이동</label>
+            <output id="shift-value" for="shift">0</output>
+          </div>
+          <div class="slider-row">
+            <button id="down" class="square-button" type="button" aria-label="한 반음 내리기">−</button>
+            <input id="shift" type="range" min="-12" max="12" value="0" aria-describedby="shift-caption">
+            <button id="up" class="square-button" type="button" aria-label="한 반음 올리기">+</button>
+          </div>
+          <div class="range-labels" aria-hidden="true"><span>−12</span><span>0</span><span>+12</span></div>
+          <p id="shift-caption" class="muted">원래 음높이 유지</p>
+        </div>
+
+        <button id="convert" class="primary-button" type="button" disabled>악보로 변환</button>
+        <p id="notice" class="notice" role="status"></p>
+      </section>
+
+      <section class="panel preview-panel" aria-labelledby="preview-title">
+        <h2 id="preview-title">미리 듣기</h2>
+        <div class="wave-box">
+          <p id="preview-empty" class="muted">WAV를 선택하면 여기서 들을 수 있습니다.</p>
+          <div id="wave-view" hidden>
+            <canvas id="waveform" height="104" aria-hidden="true"></canvas>
+            <div class="timeline" aria-hidden="true">
+              <span>0:00</span>
+              <span id="duration">0:00</span>
+            </div>
+          </div>
+        </div>
+        <div id="transport" class="transport" hidden>
+          <button id="play" class="play-button" type="button" aria-label="원본 음원 재생"></button>
+          <span id="audio-name"></span>
+        </div>
+        <audio id="audio" preload="metadata"></audio>
+
+        <div class="result">
+          <h2>변환 결과</h2>
+          <p id="result-description" class="muted" aria-live="polite">변환 후 MusicXML 파일을 내려받을 수 있습니다.</p>
+          <ul id="pitches" class="pitch-list" aria-label="변환된 음높이"></ul>
+          <a id="download" class="download-button" hidden>MusicXML 다운로드</a>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
