@@ -1,6 +1,6 @@
 # MelodifyAI 샘플 웹
 
-모노 WAV 파일을 업로드하고 반음 이동 값을 선택해 MusicXML 악보를 내려받는 Vercel용 웹입니다. 채보와 악보 생성은 [팀 Python 라이브러리](https://github.com/subin-tech/pink)에 포함된 구현을 사용합니다. `requirements.txt`는 검증한 라이브러리 커밋을 가리킵니다.
+모노 WAV 파일을 업로드하고 반음 이동 값을 선택해 MusicXML 악보를 내려받는 Vercel용 웹입니다. `requirements.txt`는 [PyPI에 배포된 MelodifyAI 라이브러리 0.2.0](https://pypi.org/project/melodifyai-music-toolkit/0.2.0/)을 설치합니다. Python의 import 이름은 `music_toolkit`입니다.
 
 ## 로컬 실행
 

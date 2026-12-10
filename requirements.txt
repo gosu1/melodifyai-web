@@ -1,1 +1,1 @@
-music_toolkit[transcription] @ git+https://github.com/subin-tech/pink.git@56a0ff8975523c43b90507a708930a250fed1e09
+melodifyai-music-toolkit[transcription]==0.2.0
